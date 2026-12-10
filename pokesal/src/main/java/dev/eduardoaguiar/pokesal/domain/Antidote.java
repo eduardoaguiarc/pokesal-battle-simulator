@@ -2,20 +2,21 @@ package dev.eduardoaguiar.pokesal.domain;
 
 public class Antidote extends Item {
 
-    public Antidote(String name, String description) {
-        super(name, description);
+    public Antidote() {
+        super("Antidote", "Cures a status effect from a Pokesal");
     }
 
     @Override
     public boolean canUse(Pokesal pokesal) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canUse'");
+        return pokesal != null
+                && pokesal.getCurrentHp() > 0
+                && pokesal.getStatusEffect() != StatusEffect.NONE;
     }
 
     @Override
     public void applyEffect(Pokesal pokesal) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+        if (canUse(pokesal)) {
+            pokesal.setStatusEffect(StatusEffect.NONE);
+        }
     }
-
 }
