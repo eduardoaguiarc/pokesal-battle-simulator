@@ -25,7 +25,7 @@ public class Trainer {
 
     public void useItem(Item item) {
         if (item.canUse(pokesal)) {
-            item.use(pokesal);
+            item.applyEffect(pokesal);
             backpack.removeItem(item);
         }
     }

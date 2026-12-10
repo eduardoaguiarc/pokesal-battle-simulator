@@ -2,13 +2,13 @@ package dev.eduardoaguiar.pokesal.domain;
 
 public class Potion extends Item {
 
-    public Potion(String name, String description) {
-        super(name, description);
+    public Potion() {
+        super("Potion", "Restores 20 HP");
     }
 
     @Override
     public boolean canUse(Pokesal pokesal) {
-
+        return pokesal.getCurrentHp() < pokesal.getMaxHp();
     }
 
     @Override

@@ -1,15 +1,17 @@
 package dev.eduardoaguiar.pokesal.domain;
 
 public class Move {
-    private String name;
-    private int power;
-    private int accuracy;
-    private static final int MAX_USE = 5;
+    private final String name;
+    private final int power;
+    private final int accuracy;
+    private int maxUse;
+    private ElementalType type;
 
-    public Move(String name, int power, int accuracy) {
+    public Move(String name, int power, int accuracy, ElementalType type) {
         this.name = name;
         this.power = power;
         this.accuracy = accuracy;
+        this.type = type;
     }
 
     public String getName() {
@@ -24,7 +26,21 @@ public class Move {
         return accuracy;
     }
 
-    public static int getMaxUse() {
-        return MAX_USE;
+    public int getMaxUse() {
+        return maxUse;
+    }
+
+    public boolean canUseMove() {
+        if (maxUse < 5) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void useMove() {
+        if (canUseMove()) {
+            maxUse--;
+        }
     }
 }

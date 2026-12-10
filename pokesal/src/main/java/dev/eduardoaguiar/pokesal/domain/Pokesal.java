@@ -13,17 +13,16 @@ public class Pokesal {
     private List<Move> moves;
     private StatusEffect statusEffect;
 
-    public Pokesal(String name, int maxHp, int currentHp, int attack, int defense, int speed, ElementalType type,
-            List<Move> moves, StatusEffect statusEffect) {
+    public Pokesal(String name, int maxHp, int attack, int defense, int speed, ElementalType type, List<Move> moves) {
         this.name = name;
         this.maxHp = maxHp;
-        this.currentHp = currentHp;
         this.attack = attack;
         this.defense = defense;
         this.speed = speed;
         this.type = type;
         this.moves = moves;
-        this.statusEffect = statusEffect;
+        this.currentHp = maxHp;
+        this.statusEffect = StatusEffect.NONE;
     }
 
     public String getName() {
@@ -64,9 +63,5 @@ public class Pokesal {
 
     public void setStatusEffect(StatusEffect statusEffect) {
         this.statusEffect = statusEffect;
-    }
-
-    public void heal(int amount) {
-
     }
 }
