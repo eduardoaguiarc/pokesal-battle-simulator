@@ -8,12 +8,12 @@ public class Potion extends Item {
 
     @Override
     public boolean canUse(Pokesal pokesal) {
-        return pokesal.getCurrentHp() < pokesal.getMaxHp();
+        return pokesal.getCurrentHp() > 0 && pokesal.getCurrentHp() < pokesal.getMaxHp();
     }
 
     @Override
     public void applyEffect(Pokesal pokesal) {
-
+        pokesal.heal(20);
     }
 
 }

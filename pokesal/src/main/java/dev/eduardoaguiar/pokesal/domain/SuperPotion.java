@@ -2,20 +2,18 @@ package dev.eduardoaguiar.pokesal.domain;
 
 public class SuperPotion extends Item {
 
-    public SuperPotion(String name, String description) {
-        super(name, description);
+    public SuperPotion() {
+        super("Super Potion", "Restores 50 HP");
     }
 
     @Override
     public boolean canUse(Pokesal pokesal) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canUse'");
+        return pokesal.getCurrentHp() > 0 && pokesal.getCurrentHp() < pokesal.getMaxHp();
     }
 
     @Override
     public void applyEffect(Pokesal pokesal) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyEffect'");
+        pokesal.heal(50);
     }
 
 }

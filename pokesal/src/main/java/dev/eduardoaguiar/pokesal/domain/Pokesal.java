@@ -64,4 +64,8 @@ public class Pokesal {
     public void setStatusEffect(StatusEffect statusEffect) {
         this.statusEffect = statusEffect;
     }
+
+    void heal(int amount) {
+        currentHp = Math.min(maxHp, currentHp + amount);
+    }
 }
